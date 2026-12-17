@@ -1,10 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Ashish Gupta - Software Developer: React, .NET, PHP/Laravel and full-stack web development."/>
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico"/>
-    <title>Hello I am Ashish Gupta...</title>
+    <title>Ashish Gupta | Software Developer</title>
+    <style>
+      body { margin: 0; }
+      #page-loader { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 24px; color: #fff;
+        font: 500 20px system-ui, sans-serif; background: linear-gradient(135deg, #667eea, #764ba2);
+        transition: opacity .4s ease; }
+      #page-loader.pl-hide { opacity: 0; pointer-events: none; }
+      .pl-icons { display: flex; align-items: center; gap: 16px; font: 700 40px monospace; }
+      .pl-icons b { color: #fde047; font-size: 30px; }
+      .pl-stars {
+        --s: 40px; height: calc(var(--s) * 0.9); width: calc(var(--s) * 5);
+        --v1: transparent, #fff 0.5deg 108deg, #0000 109deg;
+        --v2: transparent, #fff 0.5deg 36deg, #0000 37deg;
+        -webkit-mask:
+          conic-gradient(from 54deg at calc(var(--s) * 0.68) calc(var(--s) * 0.57), var(--v1)),
+          conic-gradient(from 90deg at calc(var(--s) * 0.02) calc(var(--s) * 0.35), var(--v2)),
+          conic-gradient(from 126deg at calc(var(--s) * 0.5) calc(var(--s) * 0.7), var(--v1)),
+          conic-gradient(from 162deg at calc(var(--s) * 0.5) 0, var(--v2));
+        -webkit-mask-size: var(--s) var(--s);
+        -webkit-mask-composite: xor, destination-over;
+        mask-composite: exclude, add;
+        -webkit-mask-repeat: repeat-x;
+        background: linear-gradient(#ffb940 0 0) left / 0% 100% #ddd no-repeat;
+        transition: background-size .3s ease;
+      }
+    </style>
   </head>
   <body>
+    <div id="page-loader" role="status">
+      <div class="pl-icons" aria-hidden="true">&lt;/&gt;<b>&#10022;</b>&lt;/&gt;</div>
+      <div class="pl-stars" aria-hidden="true"></div>
+    </div>
+    <noscript><style>#page-loader{display:none}</style>Please enable JavaScript to view this portfolio.</noscript>
     <div id="root"></div>
   </body>
 </html>
