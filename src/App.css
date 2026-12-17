@@ -18,37 +18,6 @@
   }
 }
 
-.loader-container {
-  height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
-
-.loader {
-  --s: 40px;
-  height: calc(var(--s) * 0.9);
-  width: calc(var(--s) * 5);
-  --v1: transparent, #fff 0.5deg 108deg, #0000 109deg;
-  --v2: transparent, #fff 0.5deg 36deg, #0000 37deg;
-  -webkit-mask:
-    conic-gradient(from 54deg at calc(var(--s) * 0.68) calc(var(--s) * 0.57), var(--v1)),
-    conic-gradient(from 90deg at calc(var(--s) * 0.02) calc(var(--s) * 0.35), var(--v2)),
-    conic-gradient(from 126deg at calc(var(--s) * 0.5) calc(var(--s) * 0.7), var(--v1)),
-    conic-gradient(from 162deg at calc(var(--s) * 0.5) 0, var(--v2));
-  -webkit-mask-size: var(--s) var(--s);
-  -webkit-mask-composite: xor, destination-over;
-  mask-composite: exclude, add;
-  -webkit-mask-repeat: repeat-x;
-  background: linear-gradient(#ffb940 0 0) left/0% 100% #ddd no-repeat;
-  animation: l20 2s infinite linear;
-}
-
-@keyframes l20 {
-  90%, 100% {
-    background-size: 100% 100%;
-  }
-}
-
-/* Enhanced Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -65,12 +34,10 @@
   @apply from-blue-600 to-purple-700;
 }
 
-/* Smooth transitions */
 * {
   @apply transition-colors duration-200;
 }
 
-/* Custom animations */
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-10px); }
@@ -80,14 +47,12 @@
   animation: float 3s ease-in-out infinite;
 }
 
-/* Glass effect */
 .glass {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   @apply bg-white/10 dark:bg-black/10;
 }
 
-/* Add to App.css */
 .truncate {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -103,4 +68,45 @@
 
 .min-w-0 {
   min-width: 0;
+}
+
+@media (max-width: 767px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .portfolio { padding: 0.75rem; overflow-wrap: break-word; }
+  .portfolio .text-xs { font-size: 0.875rem; line-height: 1.35rem; }
+  .portfolio .text-sm { font-size: 0.9375rem; line-height: 1.5rem; }
+  .portfolio p, .portfolio li { line-height: 1.65; }
+
+  .portfolio .panel { padding: 1rem; }
+  .portfolio > div + div { margin-top: 1.5rem; }
+  .portfolio .entry { padding: 1rem; }
+  .portfolio .project-card { padding: 1rem; }
+
+  .portfolio .project-row { flex-direction: column; gap: 0.75rem; margin-bottom: 0; }
+  .portfolio .project-body { width: 100%; }
+  .portfolio .truncate { white-space: normal; overflow: visible; }
+  .portfolio .line-clamp-3 { display: block; -webkit-line-clamp: unset; overflow: visible; font-size: 1rem; }
+
+  .portfolio .theme-menu { display: none; }
+}
+
+@media (hover: none) {
+  * { -webkit-tap-highlight-color: transparent; }
+  .tap { touch-action: manipulation; }
+  .tap:hover { transform: none !important; }
+  .tap:active {
+    transform: scale(0.97) !important;
+    filter: brightness(0.92);
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.45);
+    transition-duration: 80ms !important;
+  }
+}
+
+@media (max-width: 767px) {
+  html { scrollbar-color: #6366f1 #eef2ff; }
+  html[data-theme='dark'] { scrollbar-color: #818cf8 #111827; }
+  html[data-theme='blue'] { scrollbar-color: #2563eb #dbeafe; }
+  html[data-theme='purple'] { scrollbar-color: #9333ea #f3e8ff; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-thumb { background: #8b5cf6; }
 }

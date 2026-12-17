@@ -1,38 +1,64 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import './App.css';
 import Card from './Component/Card';
-import { Code2, Sparkles } from 'lucide-react';
+
+const MAX_WAIT = 15000;
 
 const App = () => {
-  const [isLoading, setIsLoading] = useState(true);
-
   useEffect(() => {
-    setIsLoading(true);
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 2000);
+    let cancelled = false;
+    const loader = document.getElementById('page-loader');
+    if (!loader) return undefined;
+    const bar = loader.querySelector('.pl-stars');
+
+    const windowLoaded = new Promise((resolve) => {
+      if (document.readyState === 'complete') resolve();
+      else window.addEventListener('load', resolve, { once: true });
+    });
+    const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+    const images = Array.from(document.querySelectorAll('#root img')).map((img) =>
+      new Promise((resolve) => {
+        if (img.complete) resolve();
+        else {
+          img.addEventListener('load', resolve, { once: true });
+          img.addEventListener('error', resolve, { once: true });
+        }
+      })
+    );
+
+    const tasks = [windowLoaded, fontsReady, ...images];
+    let done = 0;
+    tasks.forEach((task) =>
+      task.then(() => {
+        done += 1;
+        if (bar) bar.style.backgroundSize = `${(done / tasks.length) * 100}% 100%`;
+      })
+    );
+
+    const finish = () => {
+      if (cancelled) return;
+      loader.classList.add('pl-hide');
+      setTimeout(() => loader.remove(), 400);
+    };
+    const fallback = setTimeout(finish, MAX_WAIT);
+    Promise.all(tasks).then(() => {
+      clearTimeout(fallback);
+      finish();
+    });
+    const noop = () => {};
+    document.addEventListener('touchstart', noop, { passive: true });
+
+    return () => {
+      cancelled = true;
+      clearTimeout(fallback);
+      document.removeEventListener('touchstart', noop);
+    };
   }, []);
 
   return (
-    <>
-      {isLoading ? (
-        <div className="loader-container flex flex-col items-center justify-center min-h-screen">
-          <div className="mb-8 flex items-center gap-4">
-            <Code2 className="w-12 h-12 text-white animate-pulse" />
-            <Sparkles className="w-8 h-8 text-yellow-300 animate-bounce" />
-            <Code2 className="w-12 h-12 text-white animate-pulse" />
-          </div>
-          <div className="loader" />
-          <p className="mt-8 text-white text-xl font-medium animate-pulse">
-            Loading Portfolio...
-          </p>
-        </div>
-      ) : (
-        <div className="min-h-screen">
-          <Card />
-        </div>
-      )}
-    </>
+    <div className="min-h-screen">
+      <Card />
+    </div>
   );
 };
 

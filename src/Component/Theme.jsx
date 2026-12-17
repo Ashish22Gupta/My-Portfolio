@@ -22,8 +22,8 @@ const Theme = ({ theme, setTheme, themes, currentTheme }) => {
           </div>
         </div>
         
-        <Menu as="div" className="relative">
-          <MenuButton className={`inline-flex items-center justify-center gap-2 rounded-xl px-2 py-2 text-sm font-medium ${currentTheme.accent} text-white hover:opacity-90 transition-all`}>
+        <Menu as="div" className="theme-menu relative">
+          <MenuButton className={`inline-flex items-center justify-center gap-2 rounded-xl px-2 py-2 text-sm font-medium ${currentTheme.accent} text-white [@media(hover:hover)]:hover:opacity-90 transition-all`}>
             <Palette className="w-5 h-5" />
             Change Theme
             <ChevronDownIcon className="w-5 h-5" />
@@ -34,7 +34,7 @@ const Theme = ({ theme, setTheme, themes, currentTheme }) => {
               <MenuItem key={option.id}>
                 <button
                   onClick={() => setTheme(option.id)}
-                  className={`group flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm transition-all hover:bg-gray-100 ${
+                  className={`group flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm transition-all [@media(hover:hover)]:hover:bg-gray-100 ${
                     theme === option.id ? 'bg-gray-100' : ''
                   }`}
                 >
@@ -55,13 +55,13 @@ const Theme = ({ theme, setTheme, themes, currentTheme }) => {
           <button
             key={option.id}
             onClick={() => setTheme(option.id)}
-            className={`flex items-center gap-2 p-3 rounded-lg border transition-all duration-200 ${
+            className={`tap flex items-center gap-2 p-3 rounded-lg border transition-all duration-200 ${
               theme === option.id 
                 ? `${currentTheme.accent} text-white border-transparent` 
                 : `${currentTheme.border} ${
                     theme === 'dark' 
-                      ? 'bg-gray-800 text-gray-300 hover:bg-gray-700 hover:text-white' 
-                      : 'bg-white text-gray-800 hover:bg-gray-100'
+                      ? 'bg-gray-800 text-gray-300 [@media(hover:hover)]:hover:bg-gray-700 [@media(hover:hover)]:hover:text-white' 
+                      : 'bg-white text-gray-800 [@media(hover:hover)]:hover:bg-gray-100'
                   }`
             }`}
           >

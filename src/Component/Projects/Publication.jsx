@@ -30,17 +30,15 @@ const Publication = ({currentTheme}) => {
           This paper presents a comprehensive exploration of the integration of data warehouse and data mining technologies to enhance business intelligence capabilities. Beginning with an overview of data warehouse architecture and its significance in centralizing and analyzing data, the paper categorizes data mining techniques into supervised, unsupervised, and semi-supervised learning, elucidating their roles in predictive analytics, customer segmentation, and market analysis.
         </p>
         
-        <button className="group inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold py-2 px-6 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-300 hover:scale-105">
-          <a 
-            href={`${process.env.PUBLIC_URL}/Research Paper.pdf`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2"
-          >
-            View Publication
-            <ExternalLink className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </a>
-        </button>
+        <a
+          href="https://www.viva-technology.org/New/IJRI/2024/MCA_08.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="tap group inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold py-2 px-6 rounded-lg [@media(hover:hover)]:hover:from-blue-700 [@media(hover:hover)]:hover:to-purple-700 transition-all duration-300 [@media(hover:hover)]:hover:scale-105"
+        >
+          View Publication
+          <ExternalLink className="w-4 h-4 [@media(hover:hover)]:group-hover:translate-x-1 transition-transform" />
+        </a>
       </div>
     </div>
   )

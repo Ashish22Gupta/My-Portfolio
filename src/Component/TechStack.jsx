@@ -1,27 +1,22 @@
 import React from 'react'
-import { Code, Database, Server, Palette, Terminal, Cpu } from 'lucide-react'
+import { Code, Database, Server, Palette, Cpu } from 'lucide-react'
 
 const TechStack = ({currentTheme}) => {
   const techCategories = [
     {
       name: "Frontend",
       icon: <Palette className="w-5 h-5" />,
-      skills: ["HTML5", "CSS3", "JavaScript", "React", "Tailwind CSS", "Bootstrap5", "jQuery"]
+      skills: ["HTML5", "CSS3", "SCSS", "JavaScript", "React", "GSAP", "Tailwind CSS", "Bootstrap5", "jQuery"]
     },
     {
       name: "Backend",
       icon: <Server className="w-5 h-5" />,
-      skills: ["Java", "C#", ".NET", "Node.js", "PHP", "Express.js"]
+      skills: ["C#", ".NET", "ASP.NET Core MVC", "PHP", "Laravel", "WordPress"]
     },
     {
       name: "Databases",
       icon: <Database className="w-5 h-5" />,
-      skills: ["MySQL", "MongoDB", "SQL Server", "PL/SQL"]
-    },
-    {
-      name: "Languages",
-      icon: <Terminal className="w-5 h-5" />,
-      skills: ["JavaScript", "Java", "C/C++", "C#", "Python"]
+      skills: ["MySQL", "SQL Server"]
     },
     {
       name: "Tools",
@@ -52,7 +47,7 @@ const TechStack = ({currentTheme}) => {
               {category.skills.map((skill, skillIndex) => (
                 <span
                   key={skillIndex}
-                  className="px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-full text-sm font-medium hover:scale-105 transition-transform"
+                  className="tap px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-full text-sm font-medium [@media(hover:hover)]:hover:scale-105 transition-transform"
                 >
                   {skill}
                 </span>
