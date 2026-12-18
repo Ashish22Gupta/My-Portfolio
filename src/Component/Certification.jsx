@@ -12,7 +12,6 @@ const Certification = ({currentTheme}) => {
         { date: "Aug 2024", name: "Advance Java", issuer: "I-Tech Computer Classes", icon: <Terminal className="w-5 h-5" />, iconColor: "text-orange-600", bgColor: "bg-orange-100", file: "advance-java.jpg" },
         { date: "Jun 2024", name: "Diploma in Web Programming", issuer: "I-Tech Computer Classes", icon: <Globe className="w-5 h-5" />, iconColor: "text-blue-600", bgColor: "bg-blue-100", file: "web-programming.jpg" },
         { date: "Jan 2024", name: "C/C++ Programming", issuer: "I-Tech Computer Classes", icon: <Terminal className="w-5 h-5" />, iconColor: "text-green-600", bgColor: "bg-green-100", file: "c-cpp.jpg" },
-        { date: "Mar 2024", name: "Frontend Development using React", issuer: "Coursera", icon: <Globe className="w-5 h-5" />, iconColor: "text-pink-600", bgColor: "bg-pink-100", file: "coursera-react.pdf" },
         { date: "Apr 2024", name: "Enhancing Soft Skills and Personality", issuer: "NPTEL", icon: <Award className="w-5 h-5" />, iconColor: "text-yellow-600", bgColor: "bg-yellow-100", file: "nptel-enhancing-soft-skills.pdf" },
         { date: "Mar 2024", name: "Soft Skill Development", issuer: "NPTEL", icon: <Award className="w-5 h-5" />, iconColor: "text-teal-600", bgColor: "bg-teal-100", file: "nptel-soft-skill-development.pdf" },
     ];
