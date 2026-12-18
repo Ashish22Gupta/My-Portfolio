@@ -376,16 +376,6 @@ const Card = () => {
               />
             </a>
 
-            <a href="https://toggle-light-project.netlify.app" target="_blank" rel="noopener noreferrer">
-              <Projects
-                title="Interactive Bulb"
-                description="Interactive light bulb simulation with toggle and brightness control."
-                technology="HTML5, CSS3, JavaScript"
-                logo={<Sun className="w-6 h-6" />}
-                currentTheme={currentTheme}
-              />
-            </a>
-
             <a href="https://password-strength-validation.netlify.app" target="_blank" rel="noopener noreferrer">
               <Projects
                 title="Password Strength Checker"
@@ -452,16 +442,6 @@ const Card = () => {
                 description="Interactive quiz application with login/register and score tracking."
                 technology="Java Swing"
                 logo={<Monitor className="w-6 h-6" />}
-                currentTheme={currentTheme}
-              />
-            </a>
-
-            <a href="https://smart-agriculture-farmer-empowerment.netlify.app" target="_blank" rel="noopener noreferrer">
-              <Projects
-                title="Smart Agriculture Farmer Empowerment Portal"
-                description="A conceptual AgriTech web portal prototype designed to empower Indian farmers."
-                technology="Html5, Scss, JavaScript, Canvas, Geolocation"
-                logo={<Briefcase className="w-6 h-6" />}
                 currentTheme={currentTheme}
               />
             </a>
