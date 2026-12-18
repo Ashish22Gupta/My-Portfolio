@@ -7,7 +7,7 @@ import Certification from "./Certification";
 import Education from "./Education";
 import Publication from "./Projects/Publication";
 import Projects from "./Projects/Projects";
-import { Calculator, Dumbbell, FileLock, Landmark, Monitor, MonitorCheck, RectangleEllipsis, Clock, LayoutGrid, Worm, Timer, Construction, Sun, Briefcase, Users, Building, Globe, Terminal, CheckCircle, Code, TrendingUp, Gamepad2, Scissors, HelpCircle, Calendar, Puzzle } from 'lucide-react';
+import { Calculator, Dumbbell, FileLock, Landmark, Monitor, MonitorCheck, RectangleEllipsis, Clock, LayoutGrid, Worm, Timer, Construction, Briefcase, Users, Building, Globe, Terminal, CheckCircle, Code, TrendingUp, Gamepad2, Scissors, HelpCircle, Calendar, Puzzle } from 'lucide-react';
 import Copyright from "./Projects/Copyright";
 import { useEffect, useState } from "react";
 import { getFile } from "./Certificates";
